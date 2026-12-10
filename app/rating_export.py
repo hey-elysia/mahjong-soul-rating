@@ -39,6 +39,14 @@ def detail_rows(data, typed_dates=False):
         yield values + [(game["hand_stats"] or {}).get(key) for key, _ in HAND_FIELDS]
 
 
+def csv_value(value):
+    if isinstance(value, str) and (
+        value.startswith(("\t", "\r", "\n")) or value.lstrip().startswith(("=", "+", "-", "@"))
+    ):
+        return "'" + value
+    return value
+
+
 def export_comprehensive(folder, state, games, *, svg=False):
     report = build_report(folder, state, games)
     kind = "综合" if report["overview"]["scored"] else "战绩"
@@ -59,8 +67,7 @@ def export_comprehensive(folder, state, games, *, svg=False):
     with temp.open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.writer(stream)
         writer.writerow([col[0] for col in columns])
-        writer.writerows(["'" + value if isinstance(value, str) and value.startswith(("=", "+", "-", "@"))
-                          else value for value in row] for row in detail_rows(report))
+        writer.writerows([csv_value(value) for value in row] for row in detail_rows(report))
     temp.replace(csv_path)
     write_workbook(base.with_suffix(".xlsx"), report, columns)
     base.with_name(f"{base.name}_说明.md").write_text(explain(report), encoding="utf-8")

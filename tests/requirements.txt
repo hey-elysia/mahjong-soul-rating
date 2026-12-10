@@ -1,0 +1,6 @@
+# Report test dependencies. Production installer versions live in assets/wheels.json.
+matplotlib==3.11.2
+openpyxl==3.1.5
+tzdata==2025.2
+Pillow==13.0.0
+fonttools==4.69.1

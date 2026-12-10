@@ -8,7 +8,20 @@
 
 `powershell -NoProfile -File scripts/Build.ps1` 会生成包含安装入口和 Skill 的暂存目录。可传入显式的 `-OnnxPath`，其 SHA-256 必须匹配清单。若未提供，仍可使用 CPU，安装时也可复用通过校验的已有 ONNX。使用 `-Archive` 和 `-SkillArchive` 指定两个本地 ZIP 的输出路径。这些产物仅供本地验收。
 
-`python -B -m unittest discover -s tests -v` 从源码运行离线测试。
+## 自动化验收
+
+在 Windows x64 的 Python 3.12 虚拟环境中，安装轻量报告测试依赖，然后执行与 CI 相同的验证入口。
+
+```powershell
+python -m pip install --only-binary=:all: -r tests/requirements.txt
+& ./scripts/Test-Local.ps1
+```
+
+可用 `-Python <解释器路径>` 指定虚拟环境中的 Python。脚本检查 Git 跟踪文件和 Python、PowerShell 语法，运行离线用例，校验无模型 ZIP 的成员和内容，并验证错误的 ONNX 散列会被拒绝。构建检查产物留在忽略的 `build/`。
+
+只运行回归用例可执行 `python -I -B -X utf8 tests/run_offline.py`。测试进程使用独立临时目录，拒绝网络连接、域名解析与子进程。合成牌谱和检讨样本见 `tests/fixtures/`，用于验证导入与评分解析，不代表真实模型输出。安装器运行依赖由自己的清单维护。
+
+GitHub Actions 在 Windows 上执行同一入口，工作流使用只读权限。真实账号、全新部署、CPU 和 DirectML 推理仍属于单独的实机验收，请使用独立安装状态和输出目录。[发行验收](release.md)
 
 ## 继续历史任务
 
