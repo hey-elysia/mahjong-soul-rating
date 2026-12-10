@@ -1,0 +1,26 @@
+{
+  "portable": {
+    "file": "mortal-paipu-analyzer-portable.zip",
+    "url": "https://github.com/ninkjin/Majsoul-Mortal-Analyzer/releases/download/v2.2.1/mortal-paipu-analyzer-portable.zip",
+    "sha256": "fbfa8b7950b44cb1d9bbab1ce74cd0358617fa979e3caa547ec5769a87059e65"
+  },
+  "components": {
+    "runtime/python.exe": "323377d9bcf1ab107759721ce6b13a3a2a26da539113eb6eade12955fe77e2b4",
+    "runtime/pythonw.exe": "e5b91d24d1e7d18520da8e03ed3ee87c25db8a1aa5df341aa5f4952c4ed0035a",
+    ".tools/mjai-reviewer/target/release/mjai-reviewer.exe": "2e1859baba3ccd4328a947543c7f53ede335fdc34105e043792b18a1d806610e",
+    "mortal/tensoul_fetcher.py": "70c6e6813a5b57067a612fd5aa363c985f24fec68b480d8a5b4fc06571133063",
+    "tools/paipu_server/remote_service_fetcher.py": "3daf06ad07db5dad06aef65e37cf91aa3f0db8700a3db03dc7c7b16c73933c9d",
+    "mortal/engine.py": "bd9c0ecbd5c6ed30dc3f8f652ca641f279942816cd17d5f74928d351b0d5b0e5",
+    "mortal/model.py": "74c772422d6b138019df7245064250046c529ac31eb29e72dbf07d88cd17f6e0"
+  },
+  "weights": {
+    "file": "mortal_298k.pth",
+    "url": "https://huggingface.co/VoidShine/mortal-298k/resolve/dbbea7e3d34f99ec43fc4834ab7f2aaaed70b6ee/mortal_298k.pth",
+    "sha256": "bfb3a6c072aa0bfd4171a9cdc77cb6c02ae42cde920843f9e5784394f23447d8"
+  },
+  "model_config_sha256": "cad8fd7df7fca17a4a692ac101ba33b254b0b1094684c64abc4bb3be433495e9",
+  "directml_model": {
+    "file": "voidshine-298k-bfb3a6c072aa.onnx",
+    "sha256": "7813e2ad393b7c1c94e53bfd6d84f49f116f3ee0cbeae9cced890c0bab1937fc"
+  }
+}

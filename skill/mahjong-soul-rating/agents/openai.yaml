@@ -1,0 +1,4 @@
+interface:
+  display_name: "雀魂战绩与 Mortal 评分"
+  short_description: "读取授权的雀魂近况，用本地 VoidShine 逐场评分并导出报告"
+  default_prompt: "用 $mahjong-soul-rating 查最近 50 场四麻玉南。"
