@@ -23,6 +23,11 @@ foreach ($file in @('launcher.pyw','mahjong_rating.py','mortal_engine.cmd','mort
     $files["$name/assets/app/$file"] = Join-Path $project "app/$file"
 }
 $files["$name/assets/VERSION"] = Join-Path $project 'VERSION'
+foreach ($file in @('README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','docs/installation.md','docs/usage.md',
+    'docs/metrics.md','docs/privacy.md','docs/troubleshooting.md','docs/source-provenance.md',
+    'docs/development.md','docs/release.md','docs/images/sample-report.png')) {
+    $files["$name/assets/documentation/$file"] = Join-Path $project $file
+}
 
 $manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath $files["$name/assets/runtime.json"] | ConvertFrom-Json
 if ($OnnxPath) {
@@ -41,9 +46,18 @@ $stage = Join-Path $project "build/$version-$([guid]::NewGuid().ToString('N'))"
 foreach ($member in $files.Keys) {
     $destination = Join-Path $stage $member
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
-    Copy-Item -LiteralPath $files[$member] -Destination $destination
+    if ([IO.Path]::GetExtension($destination) -in @('.png', '.onnx')) {
+        Copy-Item -LiteralPath $files[$member] -Destination $destination
+    } else {
+        $text = [IO.File]::ReadAllText($files[$member]).Replace("`r`n", "`n").Replace("`r", "`n")
+        if ([IO.Path]::GetExtension($destination) -in @('.ps1', '.cmd', '.bat')) {
+            $text = $text.Replace("`n", "`r`n")
+        }
+        [IO.File]::WriteAllText($destination, $text, [Text.UTF8Encoding]::new($false))
+    }
 }
-Copy-Item -LiteralPath $installer -Destination (Join-Path $stage 'Install.cmd')
+$installerText = [IO.File]::ReadAllText($installer).Replace("`r`n", "`n").Replace("`r", "`n").Replace("`n", "`r`n")
+[IO.File]::WriteAllText((Join-Path $stage 'Install.cmd'), $installerText, [Text.UTF8Encoding]::new($false))
 
 function Write-Package($Path, $Members) {
     $target = [IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Path))

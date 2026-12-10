@@ -1,6 +1,8 @@
 """Check tracked source and optionally compare local ZIPs with their build inputs."""
 
 import re
+import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path, PurePosixPath
@@ -57,29 +59,42 @@ def check_repository():
     print(f"Git file screening passed; compiled {checked} Python files.")
 
 
-def check_archive(path, *, windows):
+def check_archive(path, *, windows, onnx=None):
     template = ROOT / "skill" / SKILL
     expected = {f"{SKILL}/{file.relative_to(template).as_posix()}": file
                 for file in template.rglob("*") if file.is_file()}
     expected.update({f"{SKILL}/assets/app/{file.name}": file for file in (ROOT / "app").iterdir()
                      if file.is_file() and file.suffix in {".py", ".pyw", ".cmd"}})
     expected[f"{SKILL}/assets/VERSION"] = ROOT / "VERSION"
+    for name in ("README.md", "README.en.md", "SECURITY.md", "CONTRIBUTING.md", "docs/installation.md", "docs/usage.md",
+                 "docs/metrics.md", "docs/privacy.md", "docs/troubleshooting.md", "docs/source-provenance.md",
+                 "docs/development.md", "docs/release.md", "docs/images/sample-report.png"):
+        expected[f"{SKILL}/assets/documentation/{name}"] = ROOT / name
     if windows:
         expected["Install.cmd"] = ROOT / "installer/Install.cmd"
+    if onnx is not None:
+        model = json.loads((template / "assets/runtime.json").read_text(encoding="utf-8"))["directml_model"]
+        if hashlib.sha256(onnx.read_bytes()).hexdigest() != model["sha256"]:
+            raise SystemExit("ONNX does not match the locked model")
+        expected[f"{SKILL}/assets/{model['file']}"] = onnx
     with ZipFile(path) as archive:
         names = archive.namelist()
         if len(names) != len(expected) or set(names) != set(expected):
             raise SystemExit(f"Unexpected archive member set: {path.name}")
         for name, source in expected.items():
-            if archive.read(name) != source.read_bytes():
+            content = source.read_bytes() if source.suffix in {".png", ".onnx"} else source.read_text(encoding="utf-8-sig").encode("utf-8")
+            if source.suffix in {".ps1", ".cmd", ".bat"}:
+                content = content.replace(b"\n", b"\r\n")
+            if archive.read(name) != content:
                 raise SystemExit(f"Archive member differs: {name}")
         print(f"{path.name}: {len(names)} expected members match build inputs.")
 
 
 if __name__ == "__main__":
     check_repository()
-    if len(sys.argv) == 3:
-        check_archive(Path(sys.argv[1]), windows=True)
-        check_archive(Path(sys.argv[2]), windows=False)
+    if len(sys.argv) in (3, 4):
+        onnx = Path(sys.argv[3]) if len(sys.argv) == 4 else None
+        check_archive(Path(sys.argv[1]), windows=True, onnx=onnx)
+        check_archive(Path(sys.argv[2]), windows=False, onnx=onnx)
     elif len(sys.argv) != 1:
-        raise SystemExit("Usage: check_repository.py [windows.zip skill.zip]")
+        raise SystemExit("Usage: check_repository.py [windows.zip skill.zip [model.onnx]]")

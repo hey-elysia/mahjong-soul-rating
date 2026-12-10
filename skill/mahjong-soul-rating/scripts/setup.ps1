@@ -79,6 +79,36 @@ function Test-Portable($Path) {
     return $true
 }
 
+function Expand-VerifiedArchive($Archive, $Destination) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $root = [IO.Path]::GetFullPath($Destination).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    $zip = [IO.Compression.ZipFile]::OpenRead($Archive)
+    try {
+        $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        # Validate every member before creating any extracted file. Do not follow ZIP links.
+        foreach ($entry in $zip.Entries) {
+            $name = $entry.FullName.Replace('\', '/')
+            if ($name -match '^/|:|(^|/)\.\.(/|$)' -or
+                (($entry.ExternalAttributes -shr 16) -band 0xF000) -eq 0xA000) {
+                throw 'Unsafe portable archive member.'
+            }
+            $target = [IO.Path]::GetFullPath((Join-Path $root $name))
+            if (!$target.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or !$seen.Add($target)) {
+                throw 'Unsafe or duplicate portable archive member.'
+            }
+        }
+        foreach ($entry in $zip.Entries) {
+            $target = Join-Path $root $entry.FullName
+            if ($entry.FullName.EndsWith('/')) {
+                [IO.Directory]::CreateDirectory($target) | Out-Null
+            } else {
+                [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $false)
+            }
+        }
+    } finally { $zip.Dispose() }
+}
+
 function Publish-Directory($Stage, $Destination, $Backup) {
     if (Test-Path -LiteralPath $Destination) {
         if (!$Backup) { $Backup = "$Destination.previous-$([guid]::NewGuid().ToString('N'))" }
@@ -152,8 +182,8 @@ try {
             $archive = Get-VerifiedDownload $manifest.portable $(if ($existingRuntime) { Join-Path $existingRuntime 'portable.zip' })
             $staged = "$portable.stage-$([guid]::NewGuid().ToString('N'))"
             New-Item -ItemType Directory -Path $staged | Out-Null
-            & tar.exe -xf $archive -C $staged
-            if ($LASTEXITCODE -ne 0 -or !(Test-Portable $staged)) { throw 'The portable runtime failed extraction or verification.' }
+            Expand-VerifiedArchive $archive $staged
+            if (!(Test-Portable $staged)) { throw 'The portable runtime failed extraction or verification.' }
             Publish-Directory $staged $portable
         }
         $weights = Join-Path $runtime $manifest.weights.file

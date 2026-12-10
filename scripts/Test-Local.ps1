@@ -13,6 +13,7 @@ foreach ($file in $tracked) {
     if ($parseErrors) { throw "Invalid PowerShell in ${file}: $parseErrors" }
 }
 Write-Host "Parsed $($tracked.Count) PowerShell scripts."
+& (Join-Path $project 'tests/Test-Installer.ps1')
 
 $check = Join-Path $PSScriptRoot 'check_repository.py'
 & $Python -I -B -X utf8 $check

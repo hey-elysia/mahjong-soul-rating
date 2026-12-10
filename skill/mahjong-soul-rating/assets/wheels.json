@@ -9,10 +9,10 @@
     },
     {
       "name": "fonttools",
-      "version": "4.60.1",
-      "file": "fonttools-4.60.1-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/88/8f/a55b5550cd33cd1028601df41acd057d4be20efa5c958f417b0c0613924d/fonttools-4.60.1-cp312-cp312-win_amd64.whl",
-      "sha256": "992775c9fbe2cf794786fa0ffca7f09f564ba3499b8fe9f2f80bd7197db60383"
+      "version": "4.69.1",
+      "file": "fonttools-4.69.1-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/37/a4/c64ac8a6259a43b00e1690898d25df897cc6ccdd61b3336c49048ed7e5bc/fonttools-4.69.1-cp312-cp312-win_amd64.whl",
+      "sha256": "fc373eed76df520e33cdc37709f0e86c2b519a54faa0e84e7d9f772ce88d063a"
     },
     {
       "name": "matplotlib",
@@ -58,10 +58,10 @@
     },
     {
       "name": "Pillow",
-      "version": "12.0.0",
-      "file": "pillow-12.0.0-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/a2/0b/d87733741526541c909bbf159e338dcace4f982daac6e5a8d6be225ca32d/pillow-12.0.0-cp312-cp312-win_amd64.whl",
-      "sha256": "9fe611163f6303d1619bbcb653540a4d60f9e55e622d60a3108be0d5b441017a"
+      "version": "13.0.0",
+      "file": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/ff/cd/73a79ecdc822076002eb24b5e1e4a530b0bb5310fcb6d239abbec877110b/pillow-13.0.0-cp312-cp312-win_amd64.whl",
+      "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b"
     },
     {
       "name": "python-dateutil",
