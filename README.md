@@ -1,5 +1,12 @@
 # Mahjong Soul Rating
 
+[![Windows CI](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml?query=branch%3Amain)
+[![Release v0.1.0 prerelease](https://img.shields.io/badge/Release-v0.1.0%20pre--release-8250df)](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0078d4)](docs/installation.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab)](.github/workflows/ci.yml)
+[![Mortal VoidShine-298k](https://img.shields.io/badge/Mortal-VoidShine--298k-2f6f64)](https://huggingface.co/VoidShine/mortal-298k)
+[![Codex Skill](https://img.shields.io/badge/Codex-Skill-343a46)](skill/mahjong-soul-rating/SKILL.md)
+
 [English](README.en.md)
 
 在 Windows 上用 Mortal Community VoidShine-298k 复盘雀魂国服四麻半庄。进度按场保存，可续跑、导入完整牌谱，以及导出 PNG 综合图和 XLSX、CSV、JSON 明细。

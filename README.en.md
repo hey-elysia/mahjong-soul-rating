@@ -1,5 +1,12 @@
 # Mahjong Soul Rating
 
+[![Windows CI](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml?query=branch%3Amain)
+[![Release v0.1.0 prerelease](https://img.shields.io/badge/Release-v0.1.0%20pre--release-8250df)](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0078d4)](docs/installation.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab)](.github/workflows/ci.yml)
+[![Mortal VoidShine-298k](https://img.shields.io/badge/Mortal-VoidShine--298k-2f6f64)](https://huggingface.co/VoidShine/mortal-298k)
+[![Codex Skill](https://img.shields.io/badge/Codex-Skill-343a46)](skill/mahjong-soul-rating/SKILL.md)
+
 [简体中文](README.md)
 
 Review Mahjong Soul matches on Windows with Mortal Community VoidShine-298k. The app saves progress after each match, resumes saved jobs, imports complete replays, and exports a PNG dashboard and XLSX, CSV, and JSON data.
