@@ -19,11 +19,9 @@ Review Mahjong Soul matches on Windows with Mortal Community VoidShine-298k. The
 
 Gold South and Jade South have been tested in real batches. Throne South awaits equivalent validation. Follow the service terms and any replay access limits. The legacy web 4.1b entry depends on an external service.
 
-[Private v0.1.0 prerelease, downloads and SHA-256](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) · [Changelog](CHANGELOG.md)
-
 ## Quick start
 
-This is a local development build. Extract the Windows package already available to you and double-click `Install.cmd`. Wait for its runtime checks to finish. The installer defaults to `~/.agents/skills/mahjong-soul-rating`. First-time setup may download around 450 MB from GitHub, Hugging Face, and PyPI, and requires additional disk space to unpack. See [installation, backup, and removal](docs/installation.md) in Chinese.
+Download the Windows x64 ZIP and `SHA256SUMS.txt` from the [private v0.1.0 prerelease](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0). Verify the ZIP's checksum, extract it, and double-click `Install.cmd`. The installer defaults to `~/.agents/skills/mahjong-soul-rating`. First-time setup may download around 450 MB from GitHub, Hugging Face, and PyPI, and requires additional disk space to unpack. See [installation, backup, and removal](docs/installation.md) in Chinese and the [changelog](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md).
 
 ## Codex Skill
 

@@ -19,11 +19,9 @@
 
 金南、玉南已有实测批次，王座南待同等规模验证。在线取谱须符合服务条款与授权，遇限制时会暂停或停止。历史网页 4.1b 兼容入口受外部服务约束。
 
-[私有候选版 v0.1.0、安装包及 SHA-256](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) · [版本记录](CHANGELOG.md)
-
 ## 快速安装
 
-当前为本地开发版。请使用自己已取得的 Windows 安装包。解压到普通目录后双击 `Install.cmd`，等待运行时检查结束。安装器默认把 Skill 放到 `~/.agents/skills/mahjong-soul-rating`。首次部署可能从 GitHub、Hugging Face 和 PyPI 下载约 450 MB，另需解压空间。自定义目录、备份和卸载见 [安装说明](docs/installation.md)。
+从 [私有候选版 v0.1.0](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) 下载 Windows x64 ZIP 和 `SHA256SUMS.txt`，核对散列后解压并双击 `Install.cmd`。安装器默认把 Skill 放到 `~/.agents/skills/mahjong-soul-rating`。首次部署可能从 GitHub、Hugging Face 和 PyPI 下载约 450 MB，另需解压空间。自定义目录、备份和卸载见 [安装说明](docs/installation.md) · [版本记录](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md)。
 
 ## 使用 Codex Skill
 

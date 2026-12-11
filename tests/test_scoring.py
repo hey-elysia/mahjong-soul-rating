@@ -19,7 +19,8 @@ class ReplayScoringTests(TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        # Match the application's resolved cache root when Windows TEMP uses a short path.
+        self.root = Path(temporary.name).resolve()
         self.game = Game(UUID, 12, 1700000000, 0, None, 25000, "")
         self.state = {"uid": 101, "nickname": "Fixture", "known_scores": {UUID: [25000] * 4}}
         self.review = read_json(FIXTURES / "review.json")

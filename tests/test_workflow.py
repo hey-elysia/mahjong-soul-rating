@@ -62,7 +62,8 @@ class WorkflowTests(TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name)
+        # Match the application's resolved cache root when Windows TEMP uses a short path.
+        self.root = Path(temporary.name).resolve()
         self.status = self.root / "status.json"
         patches = (patch.object(local, "LOCAL_OUTPUTS", self.root / local.LOCAL_MODEL),
                    patch.object(local, "NATIVE_FETCH_STATUS", self.root / "cooldown.json"),
