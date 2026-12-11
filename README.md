@@ -32,7 +32,7 @@
 
 ## 使用 Codex Skill
 
-在支持 Skill 的 Codex 会话中调用。
+在支持 Skill 的 harness会话中调用。
 
 > $mahjong-soul-rating 分析本人授权账号最近 20 场金南。使用本机登录窗口，结束后告诉我报告位置。
 
