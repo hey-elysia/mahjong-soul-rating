@@ -1,5 +1,6 @@
 /IMPLEMENTATION_PLAN.md
 /PROJECT_STATE.md
+/FINAL_PRIVACY_AUDIT.md
 /audit/
 /build/
 /dist/
@@ -26,3 +27,11 @@ replay_progress.json
 settings.json
 koromo-access.json
 paipu-service.local.json
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pem
+*.key
+*.pfx
+.codex/

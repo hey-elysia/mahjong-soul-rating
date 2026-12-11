@@ -24,7 +24,8 @@ $cases = @(
     @{ Names = @('folder/../../escape.txt'); Reject = $true },
     @{ Names = @('same.txt','SAME.txt'); Reject = $true },
     @{ Names = @('link'); Reject = $true; Link = $true },
-    @{ Names = @('nested space/ok.txt'); Reject = $false }
+    @{ Names = @('nested space/ok.txt'); Reject = $false },
+    @{ Names = @('./nested portable/ok.txt'); Reject = $false }
 )
 foreach ($index in 0..($cases.Count - 1)) {
     $case = $cases[$index]

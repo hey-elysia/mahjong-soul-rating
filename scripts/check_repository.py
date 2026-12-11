@@ -12,13 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = "mahjong-soul-rating"
 PRIVATE_DIRECTORIES = {
     "rating_out", ".scratch", ".local-mortal", ".venv", "audit", "dist", "build",
-    ".browser_profile", "__pycache__",
+    ".browser_profile", ".codex", "__pycache__",
 }
 PRIVATE_FILES = {
-    "implementation_plan.md", "project_state.md", "credentials.json", "cookies.json",
-    "paipu-service.local.json", "results.json", "replay_progress.json", "settings.json",
+    "implementation_plan.md", "project_state.md", "final_privacy_audit.md", "credentials.json", "cookies.json",
+    "paipu-service.local.json", "koromo-access.json", "results.json", "replay_progress.json", "settings.json",
 }
-PRIVATE_SUFFIXES = {".onnx", ".pth", ".pt", ".safetensors", ".whl", ".zip", ".log", ".pyc"}
+PRIVATE_SUFFIXES = {".onnx", ".pth", ".pt", ".safetensors", ".whl", ".zip", ".log", ".pyc",
+                    ".csv", ".xls", ".xlsx", ".xlsm", ".pem", ".key", ".pfx"}
 RULES = {
     "local user path": re.compile(r"[A-Z]:[\\/]+Users[\\/]+", re.I),
     "known token prefix": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{35,}|sk-[A-Za-z0-9_-]{24,})"),
@@ -66,7 +67,7 @@ def check_archive(path, *, windows, onnx=None):
     expected.update({f"{SKILL}/assets/app/{file.name}": file for file in (ROOT / "app").iterdir()
                      if file.is_file() and file.suffix in {".py", ".pyw", ".cmd"}})
     expected[f"{SKILL}/assets/VERSION"] = ROOT / "VERSION"
-    for name in ("README.md", "README.en.md", "SECURITY.md", "CONTRIBUTING.md", "docs/installation.md", "docs/usage.md",
+    for name in ("README.md", "README.en.md", "SECURITY.md", "CONTRIBUTING.md", "THIRD_PARTY_NOTICES.md", "docs/installation.md", "docs/usage.md",
                  "docs/metrics.md", "docs/privacy.md", "docs/troubleshooting.md", "docs/source-provenance.md",
                  "docs/development.md", "docs/release.md", "docs/images/sample-report.png"):
         expected[f"{SKILL}/assets/documentation/{name}"] = ROOT / name

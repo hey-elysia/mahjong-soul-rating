@@ -569,17 +569,18 @@ def run_job(args, emit, progress, paused, credentials, engine, phases=lambda *_:
             raise CheckpointError(f"取谱进度文件读取失败（{exc}）。完整牌谱和评分保存在原任务。") from None
         fetch_errors = {uuid: error for uuid, error in errors.items() if uuid not in raw_ready}
         last_blocker = fetch_stage.get("blocker")
-        transport = state.get("replay_transport")
-        if transport not in {"native", "bridge"}:
-            last_error = next(reversed(fetch_errors.values()), {})
-            transport = "native" if last_error.get("provider") == "雀魂国服" else "bridge"
+        transport = None
         if not report_only and not args.history_only and not replay_imports:
             requested_transport = getattr(args, "replay_transport", None)
             if official:
                 transport = "bridge" if authorized_bridge else "native"
-            else:
-                transport = requested_transport if requested_transport in ("native", "bridge") else ("native" if login else transport)
-            state["replay_transport"] = transport
+            elif requested_transport == "bridge":
+                transport = "bridge"
+            elif (login or requested_transport == "native" or state.get("replay_transport") == "native"
+                  or any(error.get("provider") == "雀魂国服" for error in fetch_errors.values())):
+                transport = "native"
+            if transport is not None:
+                state["replay_transport"] = transport
 
         def update():
             save(folder, state, games)
@@ -600,10 +601,13 @@ def run_job(args, emit, progress, paused, credentials, engine, phases=lambda *_:
         emit(f"任务目录：{folder}")
         blocked = None
         if not args.history_only and not paused() and any(g.rating is None for g in eligible):
+            if (transport is None and not report_only and not replay_imports
+                    and any(g.rating is None and g.uuid not in raw_ready for g in eligible)):
+                emit("缺少完整牌谱。请导入牌谱、登录雀魂，或明确选择牌谱工房后继续。")
             blocked = analyze_games(engine, state, eligible, emit, update, paused, raw_ready, fetch_errors,
                                     cache_only=report_only, reanalyze=getattr(args, "fresh", False) and not report_only,
                                     login=login if transport == "native" else None,
-                                    require_login=transport == "native", offline_download=bool(replay_imports),
+                                    require_login=transport == "native", offline_download=bool(replay_imports) or transport is None,
                                     verify_first_download=official, authorized_bridge=authorized_bridge)
             if not report_only and not replay_imports:
                 last_blocker = blocked

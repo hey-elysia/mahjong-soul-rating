@@ -144,6 +144,20 @@ class WorkflowTests(TestCase):
         self.assertEqual(stage["complete"], engine.downloads)
         self.assertEqual(stage["blocker"]["stage"], "首份新牌谱评分")
 
+    def test_resume_requires_current_bridge_selection(self):
+        engine = FixtureEngine([record(1)])
+        _, folder, saved, _ = self.run_fixture(engine)
+        saved["replay_transport"] = "bridge"
+        saved["games"][0]["rating"] = None
+        write_json(folder / "results.json", saved)
+        args = argparse.Namespace(out=folder, resume=True, history_only=False, no_show=True)
+        unused = FixtureEngine([])
+        with patch.object(local, "LOCAL_OUTPUTS", self.root / "empty-local-cache"), \
+                patch.object(local, "saved_replay", return_value=None):
+            self.assertEqual(local.run_job(args, lambda *_: None, lambda *_: None, lambda: False,
+                                           None, lambda: unused), 2)
+        self.assertEqual(unused.downloads, [])
+
 
 if __name__ == "__main__":
     main()

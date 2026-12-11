@@ -82,24 +82,41 @@ function Test-Portable($Path) {
 function Expand-VerifiedArchive($Archive, $Destination) {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $root = [IO.Path]::GetFullPath($Destination).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    if ([IO.File]::GetAttributes($Destination) -band [IO.FileAttributes]::ReparsePoint) {
+        throw 'Unsafe portable archive destination.'
+    }
     $zip = [IO.Compression.ZipFile]::OpenRead($Archive)
     try {
         $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+        $size = [long]0
         # Validate every member before creating any extracted file. Do not follow ZIP links.
         foreach ($entry in $zip.Entries) {
-            $name = $entry.FullName.Replace('\', '/')
-            if ($name -match '^/|:|(^|/)\.\.(/|$)' -or
+            $name = $entry.FullName
+            if ($name -match '^/|[\\\x00-\x1f<>:"|?*]|//' -or
+                ($entry.ExternalAttributes -band 0x400) -or
                 (($entry.ExternalAttributes -shr 16) -band 0xF000) -eq 0xA000) {
                 throw 'Unsafe portable archive member.'
             }
-            $target = [IO.Path]::GetFullPath((Join-Path $root $name))
+            if ($name -eq './' -and $entry.Length -eq 0) { continue }
+            if ($name.StartsWith('./', [StringComparison]::Ordinal)) { $name = $name.Substring(2) }
+            foreach ($part in $name.TrimEnd('/').Split('/')) {
+                if (!$part -or $part -match '[. ]$|^(CON|PRN|AUX|NUL|COM[1-9\u00b9\u00b2\u00b3]|LPT[1-9\u00b9\u00b2\u00b3]|CONIN\$|CONOUT\$) *(?:\.|$)') {
+                    throw 'Unsafe portable archive member.'
+                }
+            }
+            $size += $entry.Length
+            if ($size -gt 2GB) { throw 'Portable archive exceeds the extraction size limit.' }
+            $target = [IO.Path]::GetFullPath((Join-Path $root $name.TrimEnd('/')))
             if (!$target.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -or !$seen.Add($target)) {
                 throw 'Unsafe or duplicate portable archive member.'
             }
         }
         foreach ($entry in $zip.Entries) {
-            $target = Join-Path $root $entry.FullName
-            if ($entry.FullName.EndsWith('/')) {
+            $name = $entry.FullName
+            if ($name -eq './') { continue }
+            if ($name.StartsWith('./', [StringComparison]::Ordinal)) { $name = $name.Substring(2) }
+            $target = Join-Path $root $name
+            if ($name.EndsWith('/')) {
                 [IO.Directory]::CreateDirectory($target) | Out-Null
             } else {
                 [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
@@ -110,7 +127,15 @@ function Expand-VerifiedArchive($Archive, $Destination) {
 }
 
 function Publish-Directory($Stage, $Destination, $Backup) {
+    $destinationRoot = [IO.Path]::GetFullPath($Destination).TrimEnd('\', '/') + '\'
+    $outputDirectory = [IO.Path]::GetFullPath($OutputRoot).TrimEnd('\', '/') + '\'
+    if ($outputDirectory.StartsWith($destinationRoot, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'The output directory must be outside the directory being replaced.'
+    }
     if (Test-Path -LiteralPath $Destination) {
+        if ([IO.File]::GetAttributes($Destination) -band [IO.FileAttributes]::ReparsePoint) {
+            throw 'Refusing to replace a directory that is a link or junction.'
+        }
         if (!$Backup) { $Backup = "$Destination.previous-$([guid]::NewGuid().ToString('N'))" }
         [IO.Directory]::Move($Destination, $Backup)
     }
@@ -237,9 +262,6 @@ try {
         } else { $onnx = '' }
     }
 
-    $config = [ordered]@{ existing_app_root = $ExistingAppRoot; output_root = $OutputRoot }
-    $config | ConvertTo-Json | Set-Content -LiteralPath "$settings.tmp" -Encoding UTF8
-    Move-Item -LiteralPath "$settings.tmp" -Destination $settings -Force
     if (!$RuntimeOnly) {
         $installDirectory = [IO.Path]::GetFullPath($InstallRoot)
         $backupRoot = Join-Path (Split-Path -Parent $installDirectory) '.skill-backups'
@@ -272,6 +294,14 @@ try {
             [IO.Directory]::Move($legacy, (Join-Path $backupRoot "majsoul-rating-$([guid]::NewGuid().ToString('N'))"))
         }
         Write-Host "Skill installed at $destination"
+    }
+    $config = [ordered]@{ existing_app_root = $ExistingAppRoot; output_root = $OutputRoot }
+    $configStage = "$settings.$([guid]::NewGuid().ToString('N')).tmp"
+    try {
+        $config | ConvertTo-Json | Set-Content -LiteralPath $configStage -Encoding UTF8
+        Move-Item -LiteralPath $configStage -Destination $settings -Force
+    } finally {
+        if (Test-Path -LiteralPath $configStage) { Remove-Item -LiteralPath $configStage -Force }
     }
     [pscustomobject]@{
         Runtime = $runtime; Python = $python; Pythonw = $pythonw; ReportPackages = $reportPackages

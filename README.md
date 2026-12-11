@@ -54,8 +54,12 @@ Rating 来自 mjai-reviewer，综合报告还包含 AI 一致率、5%／10% 恶�
 - 本地构建、兼容性和测试见 [开发说明](docs/development.md)；候选包校验见 [发行流程](docs/release.md)。
 - 提交改动见 [贡献说明](CONTRIBUTING.md)，敏感问题见 [安全反馈](SECURITY.md)。
 
-## 许可与鸣谢
+## 鸣谢
 
-项目整体开源许可与再分发权待确认。当前源码和安装包限于本地开发验收。模型许可证只适用于相应模型材料。[源码来源及分发状态](docs/source-provenance.md)
+我发起并维护 Mahjong Soul Rating 整合项目，负责将取谱、评分、续跑、报告和 Windows 安装流程整合在一起。上游代码、模型和服务归各自作者及权利人。
 
-感谢 [majsoul-mortal-rating](https://github.com/Acet1cAcid/majsoul-mortal-rating)、[Mortal](https://github.com/Equim-chan/Mortal)、[VoidShine-298k](https://huggingface.co/VoidShine/mortal-298k)、[mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer)、[Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) 与 [牌谱屋](https://github.com/SAPikachu/amae-koromo)。
+- **Acet1cAcid** 的项目是本工程的代码起点。整合版保留并修改了部分上游代码，包括评分工具和图表逻辑。[majsoul-mortal-rating](https://github.com/Acet1cAcid/majsoul-mortal-rating)
+- **Equim-chan** 的 Mortal 提供推理框架，mjai-reviewer 执行逐局检讨；**VoidShine** 提供本地评分使用的 298k 模型权重。[Mortal](https://github.com/Equim-chan/Mortal) · [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer) · [VoidShine 模型](https://huggingface.co/VoidShine/mortal-298k)
+- **ninkjin** 的 Analyzer 提供便携运行时和取谱组件；**SAPikachu** 的牌谱屋为可选的战绩查询提供数据服务。[Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) · [牌谱屋](https://github.com/SAPikachu/amae-koromo)
+
+鸣谢用于说明来源。项目整体许可与再分发权仍待确认，源码和安装包保留在本地。模型许可证只适用于相应材料。[第三方声明](THIRD_PARTY_NOTICES.md) · [源码来源及分发状态](docs/source-provenance.md)

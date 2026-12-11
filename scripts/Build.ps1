@@ -23,7 +23,7 @@ foreach ($file in @('launcher.pyw','mahjong_rating.py','mortal_engine.cmd','mort
     $files["$name/assets/app/$file"] = Join-Path $project "app/$file"
 }
 $files["$name/assets/VERSION"] = Join-Path $project 'VERSION'
-foreach ($file in @('README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','docs/installation.md','docs/usage.md',
+foreach ($file in @('README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','THIRD_PARTY_NOTICES.md','docs/installation.md','docs/usage.md',
     'docs/metrics.md','docs/privacy.md','docs/troubleshooting.md','docs/source-provenance.md',
     'docs/development.md','docs/release.md','docs/images/sample-report.png')) {
     $files["$name/assets/documentation/$file"] = Join-Path $project $file

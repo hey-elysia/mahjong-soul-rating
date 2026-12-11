@@ -52,8 +52,12 @@ Reports and local caches may contain nicknames, player IDs, replay IDs, and shar
 - [Development](docs/development.md) covers local builds, compatibility, and tests. [Release checks](docs/release.md) cover ZIP verification.
 - See [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
 
-## License and credits
+## Acknowledgements
 
-The overall project license and redistribution rights are pending. The current source and packages are for local development and validation. Model license terms apply to the corresponding model material. See [source provenance](docs/source-provenance.md).
+I started and maintain the Mahjong Soul Rating integration, which brings together replay retrieval, scoring, checkpoint recovery, reporting, and Windows installation. Third-party code, models, and services remain credited to their respective authors and rights holders.
 
-Thanks to [majsoul-mortal-rating](https://github.com/Acet1cAcid/majsoul-mortal-rating), [Mortal](https://github.com/Equim-chan/Mortal), [VoidShine-298k](https://huggingface.co/VoidShine/mortal-298k), [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer), [Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer), and [amae-koromo](https://github.com/SAPikachu/amae-koromo).
+- **Acet1cAcid** created the upstream tool. This integration retains and adapts parts of its source, including rating and chart logic. [majsoul-mortal-rating](https://github.com/Acet1cAcid/majsoul-mortal-rating)
+- **Equim-chan** provides the Mortal inference framework and mjai-reviewer game review tool. **VoidShine** provides the 298k model weights used for local scoring. [Mortal](https://github.com/Equim-chan/Mortal) · [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer) · [VoidShine model](https://huggingface.co/VoidShine/mortal-298k)
+- **ninkjin** provides the Analyzer portable runtime and replay retrieval components. **SAPikachu** provides the optional amae-koromo match history service. [Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) · [amae-koromo](https://github.com/SAPikachu/amae-koromo)
+
+These credits identify the sources. Redistribution rights and the overall project license remain unresolved, so the source and packages are kept locally. Model terms apply to their respective materials. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.md)
