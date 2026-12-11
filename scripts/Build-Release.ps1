@@ -18,12 +18,22 @@ $artifacts = @(foreach ($file in $windows,$skill) {
 })
 $checksums = @($artifacts | ForEach-Object { "$($_.sha256)  $($_.file)" }) -join "`n"
 [IO.File]::WriteAllText((Join-Path $target 'SHA256SUMS.txt'), $checksums + "`n", [Text.UTF8Encoding]::new($false))
+$manifestHashes = @{}
+$zip = [IO.Compression.ZipFile]::OpenRead($windows)
+try {
+    foreach ($name in 'runtime.json','wheels.json') {
+        $stream = $zip.GetEntry("mahjong-soul-rating/assets/$name").Open()
+        $algorithm = [Security.Cryptography.SHA256]::Create()
+        try { $manifestHashes[$name] = ([BitConverter]::ToString($algorithm.ComputeHash($stream))).Replace('-', '').ToLowerInvariant() }
+        finally { $algorithm.Dispose(); $stream.Dispose() }
+    }
+} finally { $zip.Dispose() }
 $record = [ordered]@{
     version = $version; status = 'local-candidate-not-approved-for-distribution'
     powershell = $PSVersionTable.PSVersion.ToString(); platform = [Environment]::OSVersion.VersionString
     includes_onnx = [bool]$OnnxPath; artifacts = $artifacts
-    runtime_manifest_sha256 = (Get-FileHash -LiteralPath (Join-Path $project 'skill/mahjong-soul-rating/assets/runtime.json')).Hash.ToLowerInvariant()
-    wheel_manifest_sha256 = (Get-FileHash -LiteralPath (Join-Path $project 'skill/mahjong-soul-rating/assets/wheels.json')).Hash.ToLowerInvariant()
+    runtime_manifest_sha256 = $manifestHashes['runtime.json']
+    wheel_manifest_sha256 = $manifestHashes['wheels.json']
 }
 [IO.File]::WriteAllText((Join-Path $target 'BUILD.json'), ($record | ConvertTo-Json -Depth 5) + "`n", [Text.UTF8Encoding]::new($false))
 Write-Output "Local candidate built: $target"
