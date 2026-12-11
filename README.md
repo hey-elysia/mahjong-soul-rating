@@ -18,6 +18,12 @@ Mahjong Soul Rating 是我发起并维护的 Windows 雀魂赛后复盘整合项
 
 本地已验证安装、升级、续跑、CPU 与 DirectML 同场评分和金南单场在线取谱。此处分享项目介绍和合成示例图。程序源码、安装包和模型文件仍在本地保存，公开下载暂未开放。
 
+## 延伸阅读
+
+- [评分与报告口径](docs/metrics.md)
+- [隐私与本地数据](docs/privacy.md)
+- [第三方来源与鸣谢](THIRD_PARTY_NOTICES.md)
+
 ## 鸣谢
 
 项目基于 **Acet1cAcid** 的工具做整合，保留并改编了部分上游代码。[majsoul-mortal-rating](https://github.com/Acet1cAcid/majsoul-mortal-rating)
