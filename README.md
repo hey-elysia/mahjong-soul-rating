@@ -1,4 +1,4 @@
-# Mahjong Soul Rating
+# Mahjong Soul Rating · 雀魂 Rating 查询与 AI 复盘
 
 [![Windows CI](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml?query=branch%3Amain)
 [![Release v0.1.0 prerelease](https://img.shields.io/badge/Release-v0.1.0%20pre--release-8250df)](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0)
@@ -9,7 +9,11 @@
 
 [English](README.en.md)
 
-在 Windows 上用 Mortal Community VoidShine-298k 复盘雀魂国服四麻半庄。进度按场保存，可续跑、导入完整牌谱，以及导出 PNG 综合图和 XLSX、CSV、JSON 明细。
+在 Windows 上查询雀魂战绩、批量跑谱，并用 Mortal Community VoidShine-298k 在本地分析国服四麻半庄。雀魂评分报告汇总每场 Rating、AI 一致率、5%／10% 恶手率及可核验的战绩数据。
+
+- **批量牌谱分析**：按房间和局数选择对局，可导入完整牌谱；按场保存处理进度，支持续跑。
+- **本地 AI 复盘**：支持 CPU，在环境兼容时可使用 DirectML GPU 加速；可从 Codex Skill 或 PowerShell 启动。
+- **报告导出**：生成 PNG 综合图，并提供 XLSX、CSV、JSON 明细。
 
 ![综合报告示例，采用合成数据](docs/images/sample-report.png)
 
@@ -69,4 +73,4 @@ Rating 来自 mjai-reviewer，综合报告还包含 AI 一致率、5%／10% 恶�
 - **Equim-chan** 的 Mortal 提供推理框架，mjai-reviewer 执行逐局检讨；**VoidShine** 提供本地评分使用的 298k 模型权重。[Mortal](https://github.com/Equim-chan/Mortal) · [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer) · [VoidShine 模型](https://huggingface.co/VoidShine/mortal-298k)
 - **ninkjin** 的 Analyzer 提供便携运行时和取谱组件；**SAPikachu** 的牌谱屋为可选的战绩查询提供数据服务。[Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) · [牌谱屋](https://github.com/SAPikachu/amae-koromo)
 
-鸣谢用于说明来源。项目整体许可与再分发权仍待确认，源码和安装包仅供私有仓库验收。模型许可证只适用于相应材料。[第三方声明](THIRD_PARTY_NOTICES.md) · [源码来源及分发状态](docs/source-provenance.md)
+鸣谢用于说明来源。项目整体许可与再分发权仍待确认。模型许可证只适用于相应材料。[第三方声明](THIRD_PARTY_NOTICES.md) · [源码来源及分发状态](docs/source-provenance.md)

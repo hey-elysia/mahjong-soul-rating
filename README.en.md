@@ -1,4 +1,4 @@
-# Mahjong Soul Rating
+# Mahjong Soul Rating · Batch replay analysis with Mortal
 
 [![Windows CI](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/hey-elysia/mahjong-soul-rating/actions/workflows/ci.yml?query=branch%3Amain)
 [![Release v0.1.0 prerelease](https://img.shields.io/badge/Release-v0.1.0%20pre--release-8250df)](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0)
@@ -9,7 +9,11 @@
 
 [简体中文](README.md)
 
-Review Mahjong Soul matches on Windows with Mortal Community VoidShine-298k. The app saves progress after each match, resumes saved jobs, imports complete replays, and exports a PNG dashboard and XLSX, CSV, and JSON data.
+Look up match history and run batch replay analysis for four-player Mahjong Soul China South matches on Windows. This Majsoul Rating tool uses Mortal Community VoidShine-298k for local AI review and reports per-match Rating, AI agreement, serious mistake rates, and available match statistics.
+
+- **Batch replay analysis:** Select a room and match count, import complete replays, and resume from progress saved after each match.
+- **Local Mortal review:** Run on CPU or use DirectML GPU acceleration when available. Start with the Codex Skill or from PowerShell.
+- **Report exports:** View a PNG dashboard and export XLSX, CSV, or JSON data.
 
 ![Dashboard preview made with synthetic data](docs/images/sample-report.png)
 
@@ -28,7 +32,7 @@ Gold South and Jade South have been tested in real batches. Throne South awaits 
 
 ## Quick start
 
-Download the Windows x64 ZIP and `SHA256SUMS.txt` from the [private v0.1.0 prerelease](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0). Verify the ZIP's checksum, extract it, and double-click `Install.cmd`. The installer defaults to `~/.agents/skills/mahjong-soul-rating`. First-time setup may download around 450 MB from GitHub, Hugging Face, and PyPI, and requires additional disk space to unpack. See [installation, backup, and removal](docs/installation.md) in Chinese and the [changelog](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md).
+Download the Windows x64 ZIP and `SHA256SUMS.txt` from the [v0.1.0 prerelease](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0). Verify the ZIP's checksum, extract it, and double-click `Install.cmd`. The installer defaults to `~/.agents/skills/mahjong-soul-rating`. First-time setup may download around 450 MB from GitHub, Hugging Face, and PyPI, and requires additional disk space to unpack. See [installation, backup, and removal](docs/installation.md) in Chinese and the [changelog](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md).
 
 ## Codex Skill
 
@@ -67,4 +71,4 @@ I started and maintain the Mahjong Soul Rating integration, which brings togethe
 - **Equim-chan** provides the Mortal inference framework and mjai-reviewer game review tool. **VoidShine** provides the 298k model weights used for local scoring. [Mortal](https://github.com/Equim-chan/Mortal) · [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer) · [VoidShine model](https://huggingface.co/VoidShine/mortal-298k)
 - **ninkjin** provides the Analyzer portable runtime and replay retrieval components. **SAPikachu** provides the optional amae-koromo match history service. [Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) · [amae-koromo](https://github.com/SAPikachu/amae-koromo)
 
-These credits identify the sources. Redistribution rights and the overall project license remain unresolved, so the source and packages are available for private review only. Model terms apply to their respective materials. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.md)
+These credits identify the sources. Redistribution rights and the overall project license remain unresolved. Model terms apply to their respective materials. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.md)
