@@ -28,7 +28,7 @@
 
 ## 快速安装
 
-从 [私有候选版 v0.1.0](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) 下载 Windows x64 ZIP 和 `SHA256SUMS.txt`，核对散列后解压并双击 `Install.cmd`。安装器默认把 Skill 放到 `~/.agents/skills/mahjong-soul-rating`。首次部署可能从 GitHub、Hugging Face 和 PyPI 下载约 450 MB，另需解压空间。自定义目录、备份和卸载见 [安装说明](docs/installation.md) · [版本记录](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md)。
+从 [v0.1.0](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) 下载 Windows x64 ZIP 和 `SHA256SUMS.txt`，核对散列后解压并双击 `Install.cmd`。安装器默认把 Skill 放到 `~/.agents/skills/mahjong-soul-rating`。首次部署可能从 GitHub、Hugging Face 和 PyPI 下载约 450 MB，另需解压空间。自定义目录、备份和卸载见 [安装说明](docs/installation.md) · [版本记录](https://github.com/hey-elysia/mahjong-soul-rating/blob/main/CHANGELOG.md)。
 
 ## 使用 Codex Skill
 
