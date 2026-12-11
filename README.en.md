@@ -19,6 +19,8 @@ Review Mahjong Soul matches on Windows with Mortal Community VoidShine-298k. The
 
 Gold South and Jade South have been tested in real batches. Throne South awaits equivalent validation. Follow the service terms and any replay access limits. The legacy web 4.1b entry depends on an external service.
 
+[Private v0.1.0 prerelease, downloads and SHA-256](https://github.com/hey-elysia/mahjong-soul-rating/releases/tag/v0.1.0) · [Changelog](CHANGELOG.md)
+
 ## Quick start
 
 This is a local development build. Extract the Windows package already available to you and double-click `Install.cmd`. Wait for its runtime checks to finish. The installer defaults to `~/.agents/skills/mahjong-soul-rating`. First-time setup may download around 450 MB from GitHub, Hugging Face, and PyPI, and requires additional disk space to unpack. See [installation, backup, and removal](docs/installation.md) in Chinese.
@@ -60,4 +62,4 @@ I started and maintain the Mahjong Soul Rating integration, which brings togethe
 - **Equim-chan** provides the Mortal inference framework and mjai-reviewer game review tool. **VoidShine** provides the 298k model weights used for local scoring. [Mortal](https://github.com/Equim-chan/Mortal) · [mjai-reviewer](https://github.com/Equim-chan/mjai-reviewer) · [VoidShine model](https://huggingface.co/VoidShine/mortal-298k)
 - **ninkjin** provides the Analyzer portable runtime and replay retrieval components. **SAPikachu** provides the optional amae-koromo match history service. [Majsoul-Mortal-Analyzer](https://github.com/ninkjin/Majsoul-Mortal-Analyzer) · [amae-koromo](https://github.com/SAPikachu/amae-koromo)
 
-These credits identify the sources. Redistribution rights and the overall project license remain unresolved, so the source and packages are kept locally. Model terms apply to their respective materials. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.md)
+These credits identify the sources. Redistribution rights and the overall project license remain unresolved, so the source and packages are available for private review only. Model terms apply to their respective materials. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Source provenance](docs/source-provenance.md)

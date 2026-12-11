@@ -17,4 +17,4 @@ I founded and maintain this integration. The upstream code, models, tools, and s
 
 便携运行时还包含 [CPython（Python Software Foundation 与贡献者）](https://github.com/python/cpython)、[PyTorch 项目](https://github.com/pytorch/pytorch)、[UnityPy（K0lb3 与贡献者）](https://github.com/K0lb3/UnityPy) 和 [aiohttp（aio-libs 与贡献者）](https://github.com/aio-libs/aiohttp) 等组件。报告和 DirectML 使用 [Matplotlib](https://github.com/matplotlib/matplotlib)、[NumPy](https://github.com/numpy/numpy)、[Pillow](https://github.com/python-pillow/Pillow)、[fontTools](https://github.com/fonttools/fonttools)、[openpyxl](https://foss.heptapod.net/openpyxl/openpyxl)、[ONNX Runtime（Microsoft 与贡献者）](https://github.com/microsoft/onnxruntime) 等依赖。具体下载版本、项目源和校验值以工程的运行时与 wheel 清单为准。各依赖的版权、许可和 NOTICE 适用于其对应文件。
 
-本声明记录已知来源及整合方式。鸣谢不构成原作者背书或再分发授权，也不替代正式分发所需的完整许可文本、版权声明、NOTICE 和对应源码材料。项目整体许可证仍未确定，源码和安装包继续在本地保存。
+本声明记录已知来源及整合方式。鸣谢不构成原作者背书或再分发授权，也不替代正式分发所需的完整许可文本、版权声明、NOTICE 和对应源码材料。项目整体许可证仍未确定，脱敏源码和安装包仅用于私有验收。
